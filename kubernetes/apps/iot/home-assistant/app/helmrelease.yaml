@@ -36,6 +36,34 @@ spec:
               limits:
                 memory: 2Gi
 
+          code-server:
+            image:
+              repository: ghcr.io/coder/code-server
+              tag: 4.146.0@sha256:fc708b18f6c613b5a9d00f1d1801e58376d3df9c5b5de77f5c02d67b711f99c9
+            args:
+              - --auth
+              - none
+              - --bind-addr
+              - "[::]:12321"
+              - --user-data-dir
+              - /config/.vscode
+              - --extensions-dir
+              - /config/.vscode
+              - --disable-telemetry
+              - --disable-update-check
+              - /config
+            env:
+              HOME: /tmp
+              TZ: Australia/Perth
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 1Gi
+
     defaultPodOptions:
       annotations:
         k8s.v1.cni.cncf.io/networks: |-
@@ -64,8 +92,11 @@ spec:
       app:
         ports:
           http:
+            primary: true
             appProtocol: kubernetes.io/ws
             port: 8123
+          code-server:
+            port: 12321
 
     route:
       app:
@@ -76,6 +107,21 @@ spec:
             namespace: envoy-gateway-system
           - name: envoy-internal
             namespace: envoy-gateway-system
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: 8123
+
+      code-server:
+        hostnames:
+          - hass-code.${DOMAIN_DN}
+        parentRefs:
+          - name: envoy-internal
+            namespace: envoy-gateway-system
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: 12321
 
     persistence:
       config:
