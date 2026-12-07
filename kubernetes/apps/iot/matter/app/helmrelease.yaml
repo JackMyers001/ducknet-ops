@@ -56,6 +56,12 @@ spec:
               "namespace": "kube-system",
               "ips": ["10.4.60.5/24"],
               "mac": "b8:04:1b:07:23:3b"
+            },
+            {
+              "name": "iot-nowan",
+              "namespace": "kube-system",
+              "ips": ["10.4.70.5/24"],
+              "mac": "b8:04:1b:07:23:3c"
             }
           ]
       securityContext:
