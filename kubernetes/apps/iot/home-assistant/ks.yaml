@@ -17,6 +17,7 @@ spec:
   postBuild:
     substitute:
       APP: home-assistant
+      KOPIUR_CAPACITY: 30Gi
     substituteFrom:
       - kind: Secret
         name: global-secrets
