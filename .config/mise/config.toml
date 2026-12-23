@@ -1,3 +1,6 @@
+[tool_alias]
+oxfmt = "aqua:oxc-project/oxc/oxfmt"
+
 [tools]
 actionlint = "1.7.12"
 "aqua:nushell/nushell" = "0.117.0"
