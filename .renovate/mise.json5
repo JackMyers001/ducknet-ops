@@ -8,5 +8,21 @@
       overrideDatasource: "npm",
       overridePackageName: "oxfmt",
     },
+    {
+      description: "Extract cli-v tags for bitwarden from bitwarden/clients GitHub releases",
+      matchManagers: ["mise"],
+      matchDepNames: ["bitwarden"],
+      overrideDatasource: "github-releases",
+      overridePackageName: "bitwarden/clients",
+      extractVersion: "^cli-v(?<version>.+)$",
+    },
+    {
+      description: "Extract bws-v tags for bitwarden-secrets-manager from bitwarden/sdk-sm GitHub releases",
+      matchManagers: ["mise"],
+      matchDepNames: ["bitwarden-secrets-manager"],
+      overrideDatasource: "github-releases",
+      overridePackageName: "bitwarden/sdk-sm",
+      extractVersion: "^bws-v(?<version>.+)$",
+    },
   ],
 }
