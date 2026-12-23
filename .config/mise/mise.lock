@@ -393,51 +393,51 @@ url = "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-x
 url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/729111223"
 
 [[tools.oxfmt]]
-version = "0.79.0"
+version = "0.84.0"
 backend = "aqua:oxc-project/oxc/oxfmt"
-specifiers = ["0.79.0"]
+specifiers = ["0.84.0"]
 
 [tools.oxfmt."platforms.linux-arm64"]
-checksum = "sha256:2d550f171f2464df1fc7dd63154c6c77d795a9c6d54f99a3366cb45d2ff9e46d"
+checksum = "sha256:b7d94cac8eaa08a7c2cb5ead923e468f04867355e1eb0fdf428cde39ab8d8143"
 checksum_source = "mise-versions"
-url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.79.0/oxfmt-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/754764756"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/917446922"
 
 [tools.oxfmt."platforms.linux-arm64-musl"]
-checksum = "sha256:b2711331ca9205c24ebcf9c445b33043c5f7d2ef6a004340389c95d8fa4b4263"
+checksum = "sha256:c5c93ba3cd666f0aa9e24abba35a68bff5e6cfaf01d9860240349bc7e023fc49"
 checksum_source = "mise-versions"
-url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.79.0/oxfmt-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/754764753"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/917446935"
 
 [tools.oxfmt."platforms.linux-x64"]
-checksum = "sha256:458ba526dd692baad90c5cf164341257e339da2a6e0f585dea6eae6644df5608"
+checksum = "sha256:7e80198fcf4a3f93989615cea0d0d3f06987dd71595a676f9c92330571e44ade"
 checksum_source = "mise-versions"
-url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.79.0/oxfmt-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/754764891"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/917447118"
 
 [tools.oxfmt."platforms.linux-x64-musl"]
-checksum = "sha256:74b210fb31bce6f933cb5de70fae91a3a28923cbd93f4848307681b7ff05f6b3"
+checksum = "sha256:e7a462798ec28311d65ee26774452d448da22b530d356532c68642314005689f"
 checksum_source = "mise-versions"
-url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.79.0/oxfmt-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/754764898"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/917447187"
 
 [tools.oxfmt."platforms.macos-arm64"]
-checksum = "sha256:c75859a53ec3a57a78d3e9752d2e9604badfca97dda65366c310ed2f5bf28534"
+checksum = "sha256:d3d58f282033233f1cba71b52839098ce4ae27699fa62ab93e71c3f61538d01e"
 checksum_source = "mise-versions"
-url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.79.0/oxfmt-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/754764750"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/917446932"
 
 [tools.oxfmt."platforms.macos-x64"]
-checksum = "sha256:99a82f2d30345af8b9fdb3858ef7a05e57822037ab035ff435827505e43f3e51"
+checksum = "sha256:fd97bbcffd70ed8da3d676f63949362d06889ea4f8d517b6c5f79680d8c462c2"
 checksum_source = "mise-versions"
-url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.79.0/oxfmt-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/754764855"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/917447114"
 
 [tools.oxfmt."platforms.windows-x64"]
-checksum = "sha256:e78cabb2b5018f38da650b05d693d054c84fd5bba4853aecb5243834d3985577"
+checksum = "sha256:ee8a9c0e082869e87d5586698c0a062bc675bf91631383cb0ab189b520ba671d"
 checksum_source = "mise-versions"
-url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.79.0/oxfmt-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/754764862"
+url = "https://github.com/oxc-project/oxc/releases/download/oxfmt_v0.84.0/oxfmt-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/917447115"
 
 [[tools.pkl]]
 version = "0.33.0"
