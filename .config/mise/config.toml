@@ -3,7 +3,7 @@ oxfmt = "aqua:oxc-project/oxc/oxfmt"
 
 [tools]
 actionlint = "1.7.12"
-bitwarden = "2026.5.0"
+bitwarden = "2026.11.2"
 bitwarden-secrets-manager = "2.1.0"
 "github:nushell/nufmt" = "0.1.6"
 helm = "4.3.3"

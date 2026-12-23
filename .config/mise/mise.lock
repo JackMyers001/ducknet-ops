@@ -50,51 +50,51 @@ url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/3849249
 provenance = "github-attestations"
 
 [[tools.bitwarden]]
-version = "2026.5.0"
+version = "2026.11.2"
 backend = "aqua:bitwarden/clients"
-specifiers = ["2026.5.0"]
+specifiers = ["2026.11.2"]
 
 [tools.bitwarden."platforms.linux-arm64"]
-checksum = "sha256:5b744b976ab49400c8b4470b1db51c2911e66cdd7a8398ad36a5ab6a85568d27"
+checksum = "sha256:194bb99a8c676440568a432d7411268e4cab5f8eed5a72facf21645f6f2e8730"
 checksum_source = "mise-versions"
-url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.5.0/bw-linux-arm64-2026.5.0.zip"
-url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/433342982"
+url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.11.2/bw-bit-linux-arm64-2026.11.2.zip"
+url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/862253440"
 
 [tools.bitwarden."platforms.linux-arm64-musl"]
-checksum = "sha256:5b744b976ab49400c8b4470b1db51c2911e66cdd7a8398ad36a5ab6a85568d27"
+checksum = "sha256:194bb99a8c676440568a432d7411268e4cab5f8eed5a72facf21645f6f2e8730"
 checksum_source = "mise-versions"
-url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.5.0/bw-linux-arm64-2026.5.0.zip"
-url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/433342982"
+url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.11.2/bw-bit-linux-arm64-2026.11.2.zip"
+url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/862253440"
 
 [tools.bitwarden."platforms.linux-x64"]
-checksum = "sha256:5ddbf5383bec9c71613d7b699ffa5249b5e7b68b2a3d15b4c75738ba8a8f9a19"
+checksum = "sha256:977bd4e52e0164285cd0567fc1767d5ce768eb325ca3cf6fde07ae0782f480c1"
 checksum_source = "mise-versions"
-url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.5.0/bw-linux-2026.5.0.zip"
-url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/433342949"
+url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.11.2/bw-bit-linux-2026.11.2.zip"
+url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/862253436"
 
 [tools.bitwarden."platforms.linux-x64-musl"]
-checksum = "sha256:5ddbf5383bec9c71613d7b699ffa5249b5e7b68b2a3d15b4c75738ba8a8f9a19"
+checksum = "sha256:977bd4e52e0164285cd0567fc1767d5ce768eb325ca3cf6fde07ae0782f480c1"
 checksum_source = "mise-versions"
-url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.5.0/bw-linux-2026.5.0.zip"
-url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/433342949"
+url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.11.2/bw-bit-linux-2026.11.2.zip"
+url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/862253436"
 
 [tools.bitwarden."platforms.macos-arm64"]
-checksum = "sha256:724bab6d85f510320a5d2e0630d8de4186d417847ca6afe608a229fd567b95f9"
+checksum = "sha256:845b659c61251c2b6ac88c2f9ddfe72f7d17f28a27cd4c424f0893a6aea9cbc9"
 checksum_source = "mise-versions"
-url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.5.0/bw-macos-arm64-2026.5.0.zip"
-url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/433342834"
+url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.11.2/bw-bit-macos-arm64-2026.11.2.zip"
+url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/862259346"
 
 [tools.bitwarden."platforms.macos-x64"]
-checksum = "sha256:4a4f6bd48a21e67dcd6c31000844e34f991cccf778389568a0dcf95249c48657"
+checksum = "sha256:29f34b13344475c6e8eab8692eab014578699c8b3ba5e1656d226a2ecdc7543a"
 checksum_source = "mise-versions"
-url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.5.0/bw-macos-2026.5.0.zip"
-url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/433342829"
+url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.11.2/bw-bit-macos-2026.11.2.zip"
+url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/862256150"
 
 [tools.bitwarden."platforms.windows-x64"]
-checksum = "sha256:22f4d7247439b8e0d0845bd30f457c8daf7a396891dba06ac339dc07d9f09f28"
+checksum = "sha256:01badda1fdf7242dc76df6d059f44fca9be888133868a87cd8af2c21e6d6fd09"
 checksum_source = "mise-versions"
-url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.5.0/bw-windows-2026.5.0.zip"
-url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/433342777"
+url = "https://github.com/bitwarden/clients/releases/download/cli-v2026.11.2/bw-bit-windows-2026.11.2.zip"
+url_api = "https://api.github.com/repos/bitwarden/clients/releases/assets/862261932"
 
 [[tools.bitwarden-secrets-manager]]
 version = "2.1.0"
