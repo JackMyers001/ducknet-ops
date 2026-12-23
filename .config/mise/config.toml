@@ -13,7 +13,7 @@ kustomize = "5.8.3"
 nushell = "0.117.0"
 oxfmt = "0.84.0"
 pkl = "0.33.2"
-vals = "0.51.1"
+vals = "0.54.0"
 
 [tasks.lint]
 run = "hk check --all --slow"
