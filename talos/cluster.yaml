@@ -1,35 +1,11 @@
 ---
 # yaml-language-server: $schema=https://docs.siderolabs.com/talos/v1.14/schemas/config.schema.json
-# Omni generates this cluster's config with its initial (pre-1.14) Talos version contract,
-# so Kubernetes components must be configured via the legacy v1alpha1 fields here rather
-# than the newer Kube*Config documents, or Talos rejects the config as conflicting.
 cluster:
-  controllerManager:
-    extraArgs:
-      bind-address: "::"
   etcd:
     advertisedSubnets:
       - ${IPV6_BASE}::/48
     extraArgs:
       listen-metrics-urls: http://[::]:2381
-  network:
-    $patch: delete
-  proxy:
-    # TODO: change to `KubeProxyConfig` once Omni stops overwriting a `delete` patch
-    disabled: true
-  scheduler:
-    extraArgs:
-      bind-address: "::"
-machine:
-  features:
-    hostDNS:
-      $patch: delete
-  kubelet:
-    extraConfig:
-      imageGCHighThresholdPercent: 70
-      imageGCLowThresholdPercent: 60
-  nodeLabels:
-    $patch: delete
 ---
 # yaml-language-server: $schema=https://docs.siderolabs.com/talos/v1.14/schemas/config.schema.json
 apiVersion: v1alpha1
@@ -41,8 +17,21 @@ content: |
 ---
 # yaml-language-server: $schema=https://docs.siderolabs.com/talos/v1.14/schemas/config.schema.json
 apiVersion: v1alpha1
+kind: KubeControllerManagerConfig
+extraArgs:
+  bind-address: "::"
+---
+# yaml-language-server: $schema=https://docs.siderolabs.com/talos/v1.14/schemas/config.schema.json
+apiVersion: v1alpha1
 kind: KubeFlannelCNIConfig
 $patch: delete
+---
+# yaml-language-server: $schema=https://docs.siderolabs.com/talos/v1.14/schemas/config.schema.json
+apiVersion: v1alpha1
+kind: KubeletConfig
+config:
+  imageGCHighThresholdPercent: 70
+  imageGCLowThresholdPercent: 60
 ---
 # yaml-language-server: $schema=https://docs.siderolabs.com/talos/v1.14/schemas/config.schema.json
 apiVersion: v1alpha1
@@ -61,6 +50,17 @@ nodeIP:
 taints:
   node-role.kubernetes.io/control-plane:
     $patch: delete
+---
+# yaml-language-server: $schema=https://docs.siderolabs.com/talos/v1.14/schemas/config.schema.json
+apiVersion: v1alpha1
+kind: KubeProxyConfig
+enabled: false
+---
+# yaml-language-server: $schema=https://docs.siderolabs.com/talos/v1.14/schemas/config.schema.json
+apiVersion: v1alpha1
+kind: KubeSchedulerConfig
+extraArgs:
+  bind-address: "::"
 ---
 # yaml-language-server: $schema=https://docs.siderolabs.com/talos/v1.14/schemas/config.schema.json
 apiVersion: v1alpha1
