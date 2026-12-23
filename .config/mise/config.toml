@@ -1,3 +1,6 @@
+[tool_alias]
+oxfmt = "github:oxc-project/oxc"
+
 [tools]
 actionlint = "1.7.12"
 "aqua:nushell/nushell" = "0.117.0"
@@ -8,7 +11,7 @@ helm = "4.3.2"
 hk = "2.13.0"
 kubectl = "1.37.2"
 kustomize = "5.8.3"
-oxfmt = "0.79.0"
+oxfmt = { version = "0.79.0", version_prefix = "oxfmt_v", matching_regex = "^oxfmt-", rename_exe = "oxfmt" }
 pkl = "0.33.0"
 vals = "0.51.1"
 
