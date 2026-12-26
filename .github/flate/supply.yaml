@@ -6,6 +6,15 @@ apiVersion: v1
 kind: Secret
 metadata:
   name: global-secrets
+  namespace: ai
+stringData:
+  DOMAIN_DN: example.invalid
+  IPV6_BASE: "2001:db8:0"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: global-secrets
   namespace: cert-manager
 stringData:
   DOMAIN_DN: example.invalid

@@ -1,0 +1,64 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: cliproxyapi
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: cliproxyapi
+
+  ingress:
+    # Web (internal gateway only)
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: envoy-gateway-system
+            gateway.envoyproxy.io/owning-gateway-name: envoy-internal
+      toPorts:
+        - ports:
+            - port: "80"
+              protocol: TCP
+
+  egress:
+    # DNS
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: TCP
+            - port: "53"
+              protocol: UDP
+          rules:
+            dns:
+              - matchPattern: "*"
+
+    - toFQDNs:
+        # Antigravity
+        - matchName: aicode.googleapis.com
+        - matchName: antigravity-hub-auto-updater-974169037036.us-central1.run.app
+        - matchName: businessaicode.googleapis.com
+        - matchName: cloudcode-pa.googleapis.com
+        - matchName: daily-cloudcode-pa.googleapis.com
+        - matchName: daily-cloudcode-pa.sandbox.googleapis.com
+        - matchName: oauth2.googleapis.com
+        - matchName: www.googleapis.com
+        # Claude
+        - matchName: api.anthropic.com
+        - matchName: platform.claude.com
+        # Codex
+        - matchName: api.openai.com
+        - matchName: auth.openai.com
+        - matchName: chatgpt.com
+        # Model list and management panel
+        - matchName: api.github.com
+        - matchName: github.com
+        - matchName: raw.githubusercontent.com
+        - matchName: release-assets.githubusercontent.com
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP

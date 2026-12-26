@@ -1,0 +1,28 @@
+---
+# yaml-language-server: $schema=https://schemas.fluxoperator.dev/catalog/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: cliproxyapi
+spec:
+  components:
+    - ../../../../components/kopiur
+  dependsOn:
+    - name: rook-ceph-cluster
+      namespace: rook-ceph
+  interval: 1h
+  path: ./kubernetes/apps/ai/cliproxyapi/app
+  postBuild:
+    substitute:
+      APP: cliproxyapi
+      KOPIUR_CAPACITY: 1Gi
+    substituteFrom:
+      - kind: Secret
+        name: global-secrets
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  targetNamespace: ai
+  wait: false
