@@ -24,6 +24,8 @@ spec:
             env:
               SABNZBD__PORT: &port 80
               SABNZBD__HOST_WHITELIST_ENTRIES: &hostname "{{ .Release.Name }}.${DOMAIN_DN}"
+              SABNZBD__VERIFY_XFF_HEADER: "1"
+              SABNZBD__XFF_TRUSTED_HOSTS: "${IPV6_BASE}:6900::/56"
               TZ: Australia/Perth
 
             envFrom:
