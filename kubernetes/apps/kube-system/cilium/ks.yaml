@@ -13,11 +13,9 @@ spec:
         name: global-secrets
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cilium
   targetNamespace: kube-system
-  wait: false
 ---
 # yaml-language-server: $schema=https://schemas.fluxoperator.dev/catalog/kustomize.toolkit.fluxcd.io/kustomization_v1.json
 apiVersion: kustomize.toolkit.fluxcd.io/v1
@@ -35,7 +33,5 @@ spec:
         name: global-secrets
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
-  wait: false
+    kind: ExternalArtifact
+    name: cilium

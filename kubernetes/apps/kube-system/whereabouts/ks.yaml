@@ -19,8 +19,6 @@ spec:
   path: ./kubernetes/apps/kube-system/whereabouts/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: whereabouts
   targetNamespace: kube-system
-  wait: false

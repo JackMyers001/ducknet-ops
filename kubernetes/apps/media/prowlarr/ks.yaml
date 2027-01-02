@@ -20,8 +20,6 @@ spec:
         name: global-secrets
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: prowlarr
   targetNamespace: media
-  wait: false
