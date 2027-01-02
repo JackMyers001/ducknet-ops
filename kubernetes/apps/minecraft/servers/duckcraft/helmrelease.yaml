@@ -47,7 +47,7 @@ spec:
           - scalablelux:0.3.0-alpha.0.6+26.3
 
           # o11y
-          - fabricexporter:tuPsGk8g
+          - fabricexporter:1.0.23+26.3
           - spark:1.10.187-fabric
 
           # World Generation
