@@ -6,5 +6,4 @@ namespace: minecraft
 
 resources:
   - ./grafanadashboard.yaml
-  - ./ocirepository.yaml
   - ./ks.yaml

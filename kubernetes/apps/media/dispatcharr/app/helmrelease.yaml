@@ -5,9 +5,12 @@ kind: HelmRelease
 metadata:
   name: dispatcharr
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: dispatcharr
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.1
   interval: 1h
   values:
     controllers:

@@ -5,9 +5,12 @@ kind: HelmRelease
 metadata:
   name: duckcraft
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: minecraft
+    spec:
+      url: oci://ghcr.io/itzg/minecraft-server-charts/minecraft
+      ref:
+        tag: 5.4.2
   interval: 1h
   values:
     deploymentAnnotations:

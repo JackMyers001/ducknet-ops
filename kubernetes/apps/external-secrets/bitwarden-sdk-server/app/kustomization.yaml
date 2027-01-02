@@ -7,4 +7,3 @@ resources:
   - ./clustersecretstore.yaml
   - ./helmrelease.yaml
   - ./issuer.yaml
-  - ./ocirepository.yaml

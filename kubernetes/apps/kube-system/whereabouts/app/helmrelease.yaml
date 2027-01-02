@@ -5,9 +5,12 @@ kind: HelmRelease
 metadata:
   name: whereabouts
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: whereabouts
+    spec:
+      url: oci://ghcr.io/k8snetworkplumbingwg/whereabouts-chart
+      ref:
+        tag: 0.9.4
   interval: 1h
   values:
     fullnameOverride: whereabouts

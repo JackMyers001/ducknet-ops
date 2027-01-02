@@ -17,12 +17,11 @@ def get-resource-path [namespace: string, name: string, resource: string] {
 def get-flux-values [namespace: string, name: string] {
     log debug $"Getting Flux values for ($namespace)/($name)"
 
-    let oci = open (get-resource-path $namespace $name "ocirepository.yaml")
     let hr = open (get-resource-path $namespace $name "helmrelease.yaml")
 
     {
-        chart: $oci.spec.url
-        version: ($oci.spec.ref.tag | into string)
+        chart: $hr.spec.chart.spec.url
+        version: ($hr.spec.chart.spec.ref.tag | into string)
         values: ($hr.spec.values? | default {} | to yaml)
     }
 }

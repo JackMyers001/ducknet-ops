@@ -5,9 +5,12 @@ kind: HelmRelease
 metadata:
   name: bitwarden-sdk-server
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: bitwarden-sdk-server
+    spec:
+      url: oci://ghcr.io/external-secrets/charts/bitwarden-sdk-server
+      ref:
+        tag: v0.8.1
   interval: 1h
   values:
     deploymentAnnotations:
