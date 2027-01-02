@@ -2,21 +2,45 @@
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   customDatasources: {
     modrinth: {
-      defaultRegistryUrlTemplate: "https://api.modrinth.com/v2/project/{{packageName}}/version",
       format: "json",
       transformTemplates: [
-        '{ "releases": [$map($, function($v) { { "version": $v.version_number, "releaseTimestamp": $v.date_published, "isStable": $v.version_type = "release", "sourceUrl": "https://modrinth.com/project/" & $v.project_id } })] }',
+        // The lookup key includes the pin so servers on different channels don't share cached results.
+        // A build tagged +26.4 can explicitly support 26.3 in Modrinth game_versions.
+        '( \
+          $key := $split($decodeUrlComponent("{{encodeURIComponent packageName}}"), ":"); \
+          $mc := $key[1]; $loader := $key[2]; $pin := $key[3]; \
+          $channel := $[version_number = $pin][0].version_type; \
+          $allowed := $channel = "alpha" ? ["alpha", "beta", "release"] : $channel = "beta" ? ["beta", "release"] : ["release"]; \
+          { "releases": [$[$mc in game_versions and $loader in loaders and version_type in $allowed].{ \
+            "version": version_number, "releaseTimestamp": date_published, "isStable": version_type = "release", \
+            "sourceUrl": "https://modrinth.com/project/" & project_id, \
+            "changelogContent": changelog, "changelogUrl": "https://modrinth.com/project/" & project_id & "/version/" & id \
+          }] } \
+        )',
       ],
     },
   },
   customManagers: [
     {
       customType: "jsonata",
-      description: "Modrinth projects pinned in HelmRelease minecraftServer.modrinth.projects (itzg chart). Entries must be `slug:versionNumber` to be managed (unpinned entries and version IDs are ignored). Only versions published for the exact minecraftServer.version and lowercased minecraftServer.type loader are considered, matching the itzg image's primary lookup.",
+      description: "Track Modrinth slug:version pins for the itzg server's exact Minecraft version and loader.",
       fileFormat: "yaml",
       managerFilePatterns: ["/helmrelease\\.ya?ml$/"],
       matchStrings: [
-        '( $ms := spec.values.minecraftServer; $exists($ms.modrinth.projects) ? ( $mcVersion := $string($ms.version); $loader := $lowercase($string($ms.type)); $map($ms.modrinth.projects, function($p) { ( $parts := $split($string($p), ":"); $count($parts) = 2 ? { "depName": $parts[0], "currentValue": $parts[1], "registryUrl": "https://api.modrinth.com/v2/project/" & $parts[0] & "/version?loaders=%5B%22" & $loader & "%22%5D&game_versions=%5B%22" & $mcVersion & "%22%5D" } : undefined ) }) ) : undefined )',
+        '( \
+          $ms := spec.values.minecraftServer; \
+          $ms.version and $ms.type and $exists($ms.modrinth.projects) ? ( \
+            $mc := $string($ms.version); $loader := $lowercase($string($ms.type)); \
+            $map($ms.modrinth.projects, function($p) { ( \
+              $parts := $split($string($p), ":"); \
+              $count($parts) = 2 and $parts[0] and $contains($parts[1], /[0-9][.][0-9]/) ? { \
+                "depName": $parts[0], "currentValue": $parts[1], \
+                "packageName": $join([$parts[0], $mc, $loader, $parts[1]], ":"), \
+                "registryUrl": "https://api.modrinth.com/v2/project/" & $encodeUrlComponent($parts[0]) & "/version?loaders=" & $encodeUrlComponent($string([$loader])) & "&game_versions=" & $encodeUrlComponent($string([$mc])) \
+              } \
+            ) }) \
+          ) \
+        )',
       ],
       datasourceTemplate: "custom.modrinth",
       versioningTemplate: "loose",
@@ -25,8 +49,23 @@
   packageRules: [
     {
       matchDatasources: ["custom.modrinth"],
+      // The datasource enforces the channel using Modrinth metadata, including for non-semver pins.
+      ignoreUnstable: false,
       semanticCommitScope: "minecraft",
       commitMessageTopic: "mod {{depName}}",
+    },
+    {
+      matchDatasources: ["custom.modrinth"],
+      // Compare dotted prereleases numerically and ignore +build metadata (e.g. alpha.15.1 > alpha.15).
+      matchCurrentValue: "/^[0-9]+[.][0-9]+[.][0-9]+-(alpha|beta)[.][0-9.]+([+][0-9A-Za-z.-]+)?$/",
+      versioning: "semver",
+    },
+    {
+      matchDatasources: ["custom.modrinth"],
+      // Some projects prefix the mod version with a loader, a game version, or both.
+      // Accept a plain version too when a project drops its prefix between releases.
+      matchCurrentValue: "/^(?:mc[0-9]|[a-z]+-(?:mc)?[0-9])/i",
+      versioning: "regex:^(?:[a-zA-Z]+-)?(?:(?:[mM][cC])?[0-9.]+-)?v?(?<major>[0-9]+)[.](?<minor>[0-9]+)(?:[.](?<patch>[0-9]+))?(?:[-+][a-zA-Z0-9.]+)?$",
     },
   ],
 }
