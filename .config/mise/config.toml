@@ -11,7 +11,7 @@ hk = "2.19.0"
 kubectl = "1.38.0"
 kustomize = "5.8.3"
 nushell = "0.118.0"
-oxfmt = "0.84.0"
+oxfmt = "0.85.0"
 pkl = "0.33.2"
 vals = "0.54.0"
 
