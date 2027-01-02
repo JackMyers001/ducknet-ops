@@ -144,51 +144,51 @@ url = "https://github.com/bitwarden/sdk-sm/releases/download/bws-v2.1.0/bws-x86_
 url_api = "https://api.github.com/repos/bitwarden/sdk-sm/releases/assets/426507247"
 
 [[tools."github:nushell/nufmt"]]
-version = "0.1.6"
+version = "0.1.7"
 backend = "github:nushell/nufmt"
-specifiers = ["0.1.6"]
+specifiers = ["v0.1.7"]
 
 [tools."github:nushell/nufmt"."platforms.linux-arm64"]
-checksum = "sha256:58d5ea818351001a2423d465c7fedb2624bd6ed15b655f86c832f0cd7c3bcd81"
+checksum = "sha256:ffbcc90937eba6e55ec0e2890d91c79ee5859ec8a3ffc62b544f6d6ec8df07e9"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nufmt/releases/download/v0.1.6/nufmt-aarch64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/662848923"
+url = "https://github.com/nushell/nufmt/releases/download/v0.1.7/nufmt-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/985266309"
 
 [tools."github:nushell/nufmt"."platforms.linux-arm64-musl"]
-checksum = "sha256:58d5ea818351001a2423d465c7fedb2624bd6ed15b655f86c832f0cd7c3bcd81"
+checksum = "sha256:ffbcc90937eba6e55ec0e2890d91c79ee5859ec8a3ffc62b544f6d6ec8df07e9"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nufmt/releases/download/v0.1.6/nufmt-aarch64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/662848923"
+url = "https://github.com/nushell/nufmt/releases/download/v0.1.7/nufmt-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/985266309"
 
 [tools."github:nushell/nufmt"."platforms.linux-x64"]
-checksum = "sha256:c572171305370f766917aa03795032d52202cd11ebc82e0a3324bbe23892f64e"
+checksum = "sha256:b5fa22416f43904d471b6378dbbfe1db4639b54388e356a3f3765e19e3528d96"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nufmt/releases/download/v0.1.6/nufmt-x86_64-unknown-linux-gnu.tar.xz"
-url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/662848998"
+url = "https://github.com/nushell/nufmt/releases/download/v0.1.7/nufmt-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/985266454"
 
 [tools."github:nushell/nufmt"."platforms.linux-x64-musl"]
-checksum = "sha256:fbb1de8f9140f3cc704c4c44b5e42362ad5d6ed2202f0a4afeb1fe78d4520f65"
+checksum = "sha256:24a391f4166b6a7aabd75aaa0f7de1d09e6f014f8845f28006596fad68d4499c"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nufmt/releases/download/v0.1.6/nufmt-x86_64-unknown-linux-musl.tar.xz"
-url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/662849007"
+url = "https://github.com/nushell/nufmt/releases/download/v0.1.7/nufmt-x86_64-unknown-linux-musl.tar.xz"
+url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/985266465"
 
 [tools."github:nushell/nufmt"."platforms.macos-arm64"]
-checksum = "sha256:56995c98e5e3d681f5e3f507c8918a2e27d68230a2cde452741e43897e9085cf"
+checksum = "sha256:aa84273a5798cdb1c12833726268adeadc493fdfc6b49b9cf869f155adf920fb"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nufmt/releases/download/v0.1.6/nufmt-aarch64-apple-darwin.tar.xz"
-url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/662848882"
+url = "https://github.com/nushell/nufmt/releases/download/v0.1.7/nufmt-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/985266257"
 
 [tools."github:nushell/nufmt"."platforms.macos-x64"]
-checksum = "sha256:0aaaee4223e878144f09cc6ac882c78e098ae0b044fce0b208fd9e4f637f156c"
+checksum = "sha256:7178af072b1797bc9a7ae5f43b6afd9b4483db1e810b829b8cba149f2223a4e7"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nufmt/releases/download/v0.1.6/nufmt-x86_64-apple-darwin.tar.xz"
-url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/662848936"
+url = "https://github.com/nushell/nufmt/releases/download/v0.1.7/nufmt-x86_64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/985266374"
 
 [tools."github:nushell/nufmt"."platforms.windows-x64"]
-checksum = "sha256:731fefb41099dbdab4401c998b153ecce5b863c67b2b4b2dd87751ce8de4f77f"
+checksum = "sha256:8fc25458ea3ad785a5ed3264197ccc39639df1c3e9e883cc7cde9456dcd9ea15"
 checksum_source = "mise-versions"
-url = "https://github.com/nushell/nufmt/releases/download/v0.1.6/nufmt-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/662848977"
+url = "https://github.com/nushell/nufmt/releases/download/v0.1.7/nufmt-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/nushell/nufmt/releases/assets/985266410"
 
 [[tools.helm]]
 version = "4.3.3"
