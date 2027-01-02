@@ -14,8 +14,8 @@ spec:
       reloader.stakater.com/auto: "true"
 
     image:
-      repository: ghcr.io/jackmyers001/mc-router
-      tag: 1.49.0-nat64-85f901f@sha256:8d6cf0576459b5075bed6309b8129a15a05733dc479dc2d3edb233eabbcd9b90
+      repository: ghcr.io/itzg/mc-router
+      tag: 1.59.0@sha256:a981ed3a7bf2cc52c573af1e905dd7b9844a33dfd598e6be32d104cc68a935d8
 
     extraEnv:
       NAT64_PREFIXES: 64:ff9b:1::/96
