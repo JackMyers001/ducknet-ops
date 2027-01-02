@@ -1,0 +1,109 @@
+---
+# yaml-language-server: $schema=https://schemas.fluxoperator.dev/catalog/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: offair
+spec:
+  chart:
+    kind: OCIRepository
+    spec:
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.5.1
+  interval: 1h
+  values:
+    controllers:
+      offair:
+        type: cronjob
+        cronjob:
+          schedule: 0 3,15 * * *
+          timeZone: Australia/Perth
+          backoffLimit: 1
+          concurrencyPolicy: Forbid
+          successfulJobsHistory: 1
+          failedJobsHistory: 1
+          ttlSecondsAfterFinished: 86400
+
+        initContainers:
+          offair:
+            image:
+              repository: ghcr.io/jackrmyers/offair
+              tag: 0.1.0@sha256:eaebe88e1ab19d8ebb5f44781e1b35dc50e5b2d9f29faea7d765c27b6cea2b25
+
+            env:
+              OFFAIR_DEVICE: hdhomerun.home.${DOMAIN_DN}
+              OFFAIR_TIMEZONE: Australia/Perth
+              OFFAIR_CONCURRENCY: "3"
+              OFFAIR_OUTPUT: /work/guide.xml
+              OFFAIR_REQUIRE_COMPLETE: "true"
+
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64Mi
+              limits:
+                memory: 256Mi
+
+        containers:
+          upload:
+            image:
+              repository: docker.io/rclone/rclone
+              tag: 1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
+
+            env:
+              HOME: /tmp
+              RCLONE_CONFIG: /dev/null
+              RCLONE_CONFIG_GARAGE_TYPE: s3
+              RCLONE_CONFIG_GARAGE_PROVIDER: Other
+              RCLONE_CONFIG_GARAGE_ENDPOINT: http://coeus.storage.internal:30188
+              RCLONE_CONFIG_GARAGE_REGION: garage
+              RCLONE_CONFIG_GARAGE_FORCE_PATH_STYLE: "true"
+              RCLONE_CONFIG_GARAGE_NO_CHECK_BUCKET: "true"
+
+            envFrom:
+              - secretRef:
+                  name: "{{ .Release.Name }}-secret"
+
+            args:
+              - copyto
+              - /work/guide.xml
+              - garage:offair/guide.xml
+
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32Mi
+              limits:
+                memory: 128Mi
+
+        pod:
+          restartPolicy: Never
+
+    defaultPodOptions:
+      annotations:
+        k8s.v1.cni.cncf.io/networks: kube-system/storage-coeus
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        fsGroup: 65534
+        fsGroupChangePolicy: OnRootMismatch
+
+    persistence:
+      work:
+        type: emptyDir
+
+      tmp:
+        type: emptyDir
