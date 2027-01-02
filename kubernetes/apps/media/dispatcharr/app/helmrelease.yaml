@@ -63,6 +63,9 @@ spec:
                 memory: 2Gi
 
     defaultPodOptions:
+      annotations:
+        k8s.v1.cni.cncf.io/networks: kube-system/storage-coeus
+
       securityContext:
         fsGroupChangePolicy: OnRootMismatch
 
