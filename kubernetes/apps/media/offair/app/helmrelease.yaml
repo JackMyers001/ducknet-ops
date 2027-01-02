@@ -29,7 +29,7 @@ spec:
           offair:
             image:
               repository: ghcr.io/jackrmyers/offair
-              tag: 0.1.0@sha256:eaebe88e1ab19d8ebb5f44781e1b35dc50e5b2d9f29faea7d765c27b6cea2b25
+              tag: 0.2.0@sha256:f24623bb75a9582b8a8cd8074658eaac24ea2284b4f6dd852b1ea0dede7f7d52
 
             env:
               OFFAIR_DEVICE: hdhomerun.home.${DOMAIN_DN}
