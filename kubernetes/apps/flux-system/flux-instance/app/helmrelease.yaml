@@ -13,7 +13,7 @@ spec:
     instance:
       sync:
         kind: GitRepository
-        url: https://github.com/JackMyers001/ducknet-ops
+        url: https://github.com/jackrmyers/ducknet-ops
         ref: refs/heads/main
         path: kubernetes/flux/cluster
         interval: 1h

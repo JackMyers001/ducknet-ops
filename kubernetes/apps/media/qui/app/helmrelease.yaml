@@ -18,7 +18,7 @@ spec:
         containers:
           app:
             image:
-              repository: ghcr.io/jackmyers001/qui
+              repository: ghcr.io/jackrmyers/qui
               tag: v1.30.0-dirscan-test@sha256:90ce71050a4272a6830600cfea21a1c165bea9fcb4134bcf971c2df5d84ce0a3
 
             env:
