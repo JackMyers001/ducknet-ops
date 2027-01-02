@@ -48,7 +48,7 @@ spec:
 
           # o11y
           - fabricexporter:1.0.23+26.3
-          - spark:1.10.187-fabric
+          - spark:1.10.199-fabric
 
           # World Generation
           - incendium-legacy:5.5.4+26.3
